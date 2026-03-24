@@ -1,0 +1,5 @@
+<!-- Copyright Vespa.ai. Licensed under the terms of the Apache 2.0 license. See LICENSE in the project root. -->
+<query-profile-type id="root" inherits="native">
+    <field name="ranking.features.query(user_embedding)"      type="tensor&lt;float&gt;(d0[50])" />
+    <field name="ranking.features.query(source_query_tensor)" type="tensor&lt;float&gt;(source_id{},market_id{})" />
+</query-profile-type>

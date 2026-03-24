@@ -1,0 +1,37 @@
+# ignore everything by default
+*
+
+# tracked files
+!.gitignore
+!README.md
+!bug_trace_anonymized.json
+!reproduce_bug.py
+!requirements.txt
+
+# app package
+!app-7-parent-child/
+app-7-parent-child/*
+!app-7-parent-child/docker-compose.yml
+!app-7-parent-child/pom.xml
+!app-7-parent-child/feed/
+app-7-parent-child/feed/*
+!app-7-parent-child/feed/feed_news_source_ctr.json
+!app-7-parent-child/src/
+app-7-parent-child/src/*
+!app-7-parent-child/src/main/
+app-7-parent-child/src/main/*
+!app-7-parent-child/src/main/application/
+app-7-parent-child/src/main/application/*
+!app-7-parent-child/src/main/application/services.xml
+!app-7-parent-child/src/main/application/hosts.xml
+!app-7-parent-child/src/main/application/schemas/
+app-7-parent-child/src/main/application/schemas/*
+!app-7-parent-child/src/main/application/schemas/news.sd
+!app-7-parent-child/src/main/application/schemas/news_source_ctr.sd
+!app-7-parent-child/src/main/application/search/
+app-7-parent-child/src/main/application/search/*
+!app-7-parent-child/src/main/application/search/query-profiles/
+app-7-parent-child/src/main/application/search/query-profiles/*
+!app-7-parent-child/src/main/application/search/query-profiles/types/
+app-7-parent-child/src/main/application/search/query-profiles/types/*
+!app-7-parent-child/src/main/application/search/query-profiles/types/root.xml

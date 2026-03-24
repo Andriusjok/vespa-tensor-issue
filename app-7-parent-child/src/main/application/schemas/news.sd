@@ -1,0 +1,49 @@
+schema news {
+    document news {
+
+        field news_id type string {
+            indexing: summary | attribute
+            attribute: fast-search
+        }
+
+        # Dense embedding used for ANN retrieval — the slow operation that
+        # triggers the soft timeout in production.
+        field embedding type tensor<float>(d0[50]) {
+            indexing: attribute | index
+            attribute {
+                distance-metric: dotproduct
+            }
+        }
+
+        # Reference to the global parent document.
+        # Dangling refs (pointing to a non-existent doc) cause the imported
+        # tensor to resolve to tensor() instead of tensor<float>(source_id{},market_id{}).
+        field source_ctr_ref type reference<news_source_ctr> {
+            indexing: attribute
+        }
+
+    }
+
+    import field source_ctr_ref.source_ctrs as global_source_ctrs {}
+
+    rank-profile bug_repro {
+        # First-phase uses ANN closeness — mirrors production dense retrieval.
+        first-phase {
+            expression: closeness(field, embedding)
+        }
+
+        # source_ctr_score and the raw imported tensor are exposed as
+        # match-features.  For dangling-ref docs the imported tensor resolves
+        # to tensor(), which triggers the type-mismatch error at the container
+        # layer when the query times out before all nodes respond.
+        function source_ctr_score() {
+            expression: sum(attribute(global_source_ctrs) * query(source_query_tensor))
+        }
+
+        match-features {
+            source_ctr_score
+            attribute(global_source_ctrs)
+            closeness(field, embedding)
+        }
+    }
+}

@@ -1,0 +1,10 @@
+# Copyright Vespa.ai. Licensed under the terms of the Apache 2.0 license. See LICENSE in the project root.
+
+schema news_source_ctr {
+    document news_source_ctr {
+        field source_ctrs type tensor<float>(source_id{},market_id{}) {
+            indexing: attribute
+            attribute: fast-search
+        }
+    }
+}

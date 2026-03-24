@@ -1,0 +1,210 @@
+{
+    "trace": {
+        "children": [
+            {
+                "message": "Using query profile 'my_rank_profile'"
+            },
+            {
+                "message": "Resolved properties:\ntrace.level: 9 (from request)\nranking.queryCache: true (from query profile 'my_query_profile')\nmodel.sources: myapp (from query profile 'my_query_profile')\nranking.profile: my_rank_profile (from query profile 'my_rank_profile')\nranking.softtimeout.factor: 0.9 (from query profile 'my_query_profile')\nmaxOffset: 3000 (from query profile 'my_query_profile')\nranking.softtimeout.enable: true (from query profile 'my_query_profile')\npresentation.format.tensors: short-value (from query profile 'my_query_profile')\npresentation.timing: true (from query profile 'my_query_profile')\npresentation.summaryFields: matchfeatures (from query profile 'my_query_profile')\nmaxHits: 3000 (from query profile 'my_query_profile')\ntimeout: 0.45 (from query profile 'my_rank_profile')\nsearchChain: my_rank_profile (from query profile 'my_rank_profile')\nranking.rerankCount: 0 (from query profile 'my_query_profile')\nmodel.restrict: items,items_pl,items_uk (from query profile 'my_query_profile')\nranking.matching.approximateThreshold: 0.15 (from query profile 'my_query_profile')\ndispatch.docsumRetryLimit: 0 (from query profile 'my_rank_profile')\n"
+            },
+            {
+                "message": "Invoking chain 'my_rank_profile' [com.example.search.ItemsSearcher@my_rank_profile -> com.yahoo.prelude.statistics.StatisticsSearcher@native -> ... -> federation@native]"
+            },
+            {
+                "children": [
+                    {
+                        "timestamp": 0,
+                        "message": "Invoke searcher 'com.example.search.ItemsSearcher in my_rank_profile'"
+                    },
+                    {
+                        "message": "Query parsing deferred"
+                    },
+                    {
+                        "message": "ItemsSearcher YQL with filters applied: [select matchfeatures from myapp where (...redacted...)]"
+                    },
+                    {
+                        "message": "Federating to [myapp]"
+                    },
+                    {
+                        "timestamp": 2,
+                        "children": [
+                            {
+                                "message": [
+                                    {
+                                        "start_time": "2026-03-24 09:10:34.121 UTC",
+                                        "traces": [
+                                            {
+                                                "timestamp_ms": 0.129991,
+                                                "event": "searching for 450 hits at offset 0",
+                                                "tag": "query_start"
+                                            },
+                                            {
+                                                "traces": [
+                                                    {
+                                                        "timestamp_ms": 0.143105,
+                                                        "event": "Start query setup"
+                                                    },
+                                                    {
+                                                        "timestamp_ms": 0.143787,
+                                                        "event": "Deserialize and build query tree"
+                                                    },
+                                                    {
+                                                        "timestamp_ms": 0.170957,
+                                                        "event": "Build query execution plan"
+                                                    },
+                                                    {
+                                                        "timestamp_ms": 0.381197,
+                                                        "event": "Optimize query execution plan"
+                                                    },
+                                                    {
+                                                        "timestamp_ms": 0.424216,
+                                                        "event": "Perform dictionary lookups and posting lists initialization"
+                                                    },
+                                                    {
+                                                        "timestamp_ms": 5.827031,
+                                                        "event": "Start match and first phase rank"
+                                                    },
+                                                    {
+                                                        "timestamp_ms": 82.315267,
+                                                        "event": "Start second phase rerank"
+                                                    },
+                                                    {
+                                                        "timestamp_ms": 83.888032,
+                                                        "event": "Synchronize before rank scaling"
+                                                    },
+                                                    {
+                                                        "timestamp_ms": 83.956389,
+                                                        "event": "Create result set"
+                                                    },
+                                                    {
+                                                        "timestamp_ms": 83.991905,
+                                                        "event": "MatchThread::run Done"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "timestamp_ms": 86.193315,
+                                                "event": "returning 7 hits from total 7",
+                                                "tag": "query_reply"
+                                            }
+                                        ],
+                                        "distribution-key": 121,
+                                        "document-type": "items",
+                                        "duration_ms": 86.196982
+                                    }
+                                ],
+                                "_note": "representative content-node trace (node that completed within timeout)"
+                            },
+                            {
+                                "message": [
+                                    {
+                                        "start_time": "2026-03-24 09:10:34.121 UTC",
+                                        "traces": [
+                                            {
+                                                "timestamp_ms": 0.10801,
+                                                "event": "searching for 450 hits at offset 0",
+                                                "tag": "query_start"
+                                            },
+                                            {
+                                                "traces": [
+                                                    {
+                                                        "timestamp_ms": 0.120233,
+                                                        "event": "Start query setup"
+                                                    },
+                                                    {
+                                                        "timestamp_ms": 0.120964,
+                                                        "event": "Deserialize and build query tree"
+                                                    },
+                                                    {
+                                                        "timestamp_ms": 0.149217,
+                                                        "event": "Build query execution plan"
+                                                    },
+                                                    {
+                                                        "timestamp_ms": 0.354527,
+                                                        "event": "Optimize query execution plan"
+                                                    },
+                                                    {
+                                                        "timestamp_ms": 5.662951,
+                                                        "event": "Start match and first phase rank"
+                                                    },
+                                                    {
+                                                        "timestamp_ms": 84.137231,
+                                                        "event": "Start second phase rerank"
+                                                    },
+                                                    {
+                                                        "timestamp_ms": 261.239817,
+                                                        "event": "Synchronize before rank scaling"
+                                                    },
+                                                    {
+                                                        "timestamp_ms": 406.396875,
+                                                        "event": "Create result set"
+                                                    },
+                                                    {
+                                                        "timestamp_ms": 406.430176,
+                                                        "event": "MatchThread::run Done"
+                                                    }
+                                                ]
+                                            },
+                                            {
+                                                "timestamp_ms": 406.618004,
+                                                "event": "returning 0 hits from total 0",
+                                                "tag": "query_reply"
+                                            }
+                                        ],
+                                        "distribution-key": 128,
+                                        "document-type": "items",
+                                        "duration_ms": 406.620349
+                                    }
+                                ],
+                                "_note": "representative timed-out content-node trace (soft-doom fired; returned 0 hits after 406ms, 12 nodes timed out)"
+                            },
+                            {
+                                "message": "Backend communication timeout on nodes with distribution-keys: 3, 9, 15, 33, 57, 125, 127, 101, 103, 104, 106, 110"
+                            },
+                            {
+                                "message": "myapp dispatch response: Result: 8: Error in search reply.: search request timed out; results may be incomplete"
+                            },
+                            {
+                                "message": "Use global-phase from [Optional[schema 'items']] to re-rank 10000 hits"
+                            },
+                            {
+                                "timestamp": 419,
+                                "message": "Return searcher 'com.yahoo.prelude.cluster.ClusterSearcher in myapp'"
+                            }
+                        ]
+                    },
+                    {
+                        "timestamp": 419,
+                        "message": "Return searcher 'com.example.search.ItemsSearcher in my_rank_profile'"
+                    },
+                    {
+                        "message": "Query time query '(redacted)': 419 ms"
+                    },
+                    {
+                        "message": "Vespa version: 8.653.22"
+                    }
+                ]
+            }
+        ]
+    },
+    "timing": {
+        "querytime": 0.419,
+        "summaryfetchtime": 0.0,
+        "searchtime": 0.42
+    },
+    "root": {
+        "id": "toplevel",
+        "relevance": 1.0,
+        "fields": {
+            "totalCount": 0
+        },
+        "errors": [
+            {
+                "code": 4,
+                "summary": "Invalid query parameter",
+                "source": "myapp",
+                "message": "'attribute(my_global_tensor)' must be of type tensor<float>(dim_a{},dim_b{}), not tensor()"
+            }
+        ]
+    }
+}

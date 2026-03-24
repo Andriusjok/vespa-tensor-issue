@@ -1,0 +1,19 @@
+[
+  {
+    "put": "id:news_source_ctr:news_source_ctr::global",
+    "fields": {
+      "source_ctrs": {
+        "cells": [
+          { "address": { "source_id": "reuters", "market_id": "us" },  "value": 0.12 },
+          { "address": { "source_id": "reuters", "market_id": "eu" },  "value": 0.10 },
+          { "address": { "source_id": "bbc",     "market_id": "us" },  "value": 0.09 },
+          { "address": { "source_id": "bbc",     "market_id": "eu" },  "value": 0.14 },
+          { "address": { "source_id": "cnn",     "market_id": "us" },  "value": 0.15 },
+          { "address": { "source_id": "cnn",     "market_id": "eu" },  "value": 0.08 },
+          { "address": { "source_id": "ap",      "market_id": "us" },  "value": 0.11 },
+          { "address": { "source_id": "nytimes", "market_id": "us" },  "value": 0.07 }
+        ]
+      }
+    }
+  }
+]
